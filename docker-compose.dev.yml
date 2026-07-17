@@ -1,0 +1,22 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: ${APP_NAME:-eap-dev}_app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-18081}:80"
+    volumes:
+      # Código con hot reload
+      - ./:/var/www/html/eap
+      # Logs persistentes separados por ambiente
+      - ./src/logs:/var/www/html/eap/src/logs
+    env_file:
+      - .env
+    networks:
+      - eap_network
+
+networks:
+  eap_network:
+    external: true

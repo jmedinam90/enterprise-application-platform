@@ -1,0 +1,4 @@
+RewriteEngine On
+
+# Enviar las peticiones del API REST hacia la carpeta real dentro de /src
+RewriteRule ^webservices/api/(.*)$ /src/webservices/servidor/api/$1 [L,QSA]

@@ -1,0 +1,20 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ${APP_NAME:-eap}_app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    env_file:
+      - .env
+    volumes:
+      # Persistencia de logs fuera del contenedor
+      - ./src/logs:/var/www/html/eap/src/logs
+    networks:
+      - uai_network
+
+networks:
+  uai_network:
+    external: true
